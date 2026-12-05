@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The DJI Osmo Pocket 3 in Webcam mode (PocketUsb.device): opening this app for it also grants USB access. -->
+<resources>
+    <usb-device vendor-id="11427" product-id="35"/>
+</resources>

@@ -1,0 +1,1337 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Two pages in one screen: the main controls, and Settings. The header and the message stay in place above both;
+     the settings sections also follow the main controls in the Advanced interface. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="8dp">
+
+        <ImageButton
+            android:id="@+id/back"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_button_text"
+            android:contentDescription="@string/back"
+            android:src="@drawable/ic_back"
+            android:tint="@color/text_primary"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/title"
+            style="@style/Text.Title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:accessibilityHeading="true"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:text="@string/app_name" />
+
+        <TextView
+            android:id="@+id/link"
+            style="@style/Text.Pill"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:drawableStart="@drawable/dot"
+            android:textColor="@color/text_secondary" />
+
+        <ImageButton
+            android:id="@+id/settingsButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="4dp"
+            android:background="@drawable/bg_button_text"
+            android:contentDescription="@string/settings"
+            android:src="@drawable/ic_settings"
+            android:tint="@color/text_secondary" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/message"
+        style="@style/Text.Detail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="8dp"
+        android:accessibilityLiveRegion="polite"
+        android:drawableStart="@drawable/ic_info"
+        android:drawablePadding="10dp"
+        android:drawableTint="@color/text_tertiary" />
+
+    <!-- The rest of the screen, as the last child: the Pocket's view above the scrolling controls, or beside them
+         when the window is wider than tall (CompanionScreen). -->
+    <LinearLayout
+        android:id="@+id/body"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- During a session the Pocket's view stays in place above (or beside) everything that scrolls, so the stick
+             never steers blind. -->
+        <com.acerting.jibwing.Viewfinder
+            android:id="@+id/viewfinder"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/bg_viewfinder"
+            android:clipToOutline="true"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/preview"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@null"
+                android:scaleType="fitCenter" />
+
+            <!-- With the preview hidden, a drawn street stands in for the Pocket's view, dimmed under its label. -->
+            <ImageView
+                android:id="@+id/hiddenScene"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:alpha="0.55"
+                android:contentDescription="@null"
+                android:scaleType="centerCrop"
+                android:src="@drawable/scene_dusk_street"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/hiddenLabel"
+                style="@style/Text.Overlay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="@string/preview_hidden"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/placeholder"
+                style="@style/Text.Caption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:drawableTop="@drawable/ic_videocam"
+                android:drawablePadding="8dp"
+                android:drawableTint="@color/text_tertiary"
+                android:gravity="center"
+                android:minHeight="48dp"
+                android:text="@string/viewfinder_empty" />
+
+            <TextView
+                android:id="@+id/rec"
+                style="@style/Text.Overlay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|start"
+                android:layout_margin="12dp"
+                android:drawableStart="@drawable/dot" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|end"
+                android:layout_margin="12dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/storage"
+                    style="@style/Text.Overlay"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:drawableStart="@drawable/ic_sd"
+                    android:drawableTint="#FFFFFF" />
+
+                <TextView
+                    android:id="@+id/battery"
+                    style="@style/Text.Overlay"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:drawableStart="@drawable/ic_battery"
+                    android:drawableTint="#FFFFFF" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/freshness"
+                style="@style/Text.Overlay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|start"
+                android:layout_margin="12dp"
+                android:drawableStart="@drawable/dot" />
+
+            <!-- Hides or shows the picture on this phone only; sharing images with the AI does not change. -->
+            <ImageButton
+                android:id="@+id/previewToggle"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_gravity="bottom|end"
+                android:layout_marginEnd="4dp"
+                android:background="@drawable/bg_overlay_round"
+                android:contentDescription="@string/hide_preview"
+                android:padding="14dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_eye_off" />
+        </com.acerting.jibwing.Viewfinder>
+
+        <ScrollView
+            android:id="@+id/scroll"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="28dp">
+
+                <!-- The main page: what to connect, or the session. -->
+                <LinearLayout
+                    android:id="@+id/mainControls"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <!-- Shown while disconnected: what Connect will use. -->
+                    <LinearLayout
+                        android:id="@+id/setup"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <!-- Simple interface: the companion waits here, asleep until the setup is complete. -->
+                        <LinearLayout
+                            android:id="@+id/welcome"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_horizontal"
+                            android:orientation="vertical"
+                            android:paddingTop="20dp"
+                            android:paddingBottom="20dp">
+
+                            <com.acerting.jibwing.CompanionOrb
+                                android:id="@+id/welcomeOrb"
+                                android:layout_width="112dp"
+                                android:layout_height="112dp"
+                                android:importantForAccessibility="no" />
+
+                            <TextView
+                                android:id="@+id/welcomeTitle"
+                                style="@style/Text.Headline"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:accessibilityHeading="true"
+                                android:gravity="center" />
+
+                            <TextView
+                                android:id="@+id/welcomeDetail"
+                                style="@style/Text.Detail"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:gravity="center" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/summaryTitle"
+                            style="@style/Text.Section"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="@string/ready_to_connect" />
+
+                        <LinearLayout
+                            style="@style/Card"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:paddingTop="4dp"
+                            android:paddingBottom="4dp">
+
+                            <!-- The Simple interface sums up the Pocket and the server here; Advanced shows their sections. -->
+                            <LinearLayout
+                                android:id="@+id/summaryRows"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical">
+
+                                <LinearLayout
+                                    android:id="@+id/pocketRow"
+                                    style="@style/Row"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:background="@drawable/bg_button_text"
+                                    android:clickable="true"
+                                    android:focusable="true">
+
+                                    <ImageView
+                                        android:id="@+id/pocketIcon"
+                                        style="@style/RowIcon"
+                                        android:importantForAccessibility="no"
+                                        android:src="@drawable/ic_wifi" />
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:orientation="vertical">
+
+                                        <TextView
+                                            style="@style/Text.RowTitle"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:text="@string/section_pocket" />
+
+                                        <TextView
+                                            android:id="@+id/pocketDetail"
+                                            style="@style/Text.Detail"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content" />
+                                    </LinearLayout>
+
+                                    <ImageView
+                                        android:layout_width="24dp"
+                                        android:layout_height="24dp"
+                                        android:importantForAccessibility="no"
+                                        android:src="@drawable/ic_chevron_right"
+                                        android:tint="@color/text_tertiary" />
+                                </LinearLayout>
+
+                                <View
+                                    android:layout_width="match_parent"
+                                    android:layout_height="1dp"
+                                    android:layout_marginStart="40dp"
+                                    android:background="@color/stroke" />
+
+                                <LinearLayout
+                                    android:id="@+id/serverRow"
+                                    style="@style/Row"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:background="@drawable/bg_button_text"
+                                    android:clickable="true"
+                                    android:focusable="true">
+
+                                    <ImageView
+                                        style="@style/RowIcon"
+                                        android:importantForAccessibility="no"
+                                        android:src="@drawable/ic_cloud" />
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:orientation="vertical">
+
+                                        <TextView
+                                            style="@style/Text.RowTitle"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:text="@string/section_server" />
+
+                                        <TextView
+                                            android:id="@+id/serverSummary"
+                                            style="@style/Text.Detail"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content" />
+                                    </LinearLayout>
+
+                                    <ImageView
+                                        android:layout_width="24dp"
+                                        android:layout_height="24dp"
+                                        android:importantForAccessibility="no"
+                                        android:src="@drawable/ic_chevron_right"
+                                        android:tint="@color/text_tertiary" />
+                                </LinearLayout>
+
+                                <View
+                                    android:layout_width="match_parent"
+                                    android:layout_height="1dp"
+                                    android:layout_marginStart="40dp"
+                                    android:background="@color/stroke" />
+                            </LinearLayout>
+
+                            <include
+                                android:id="@+id/setupBrain"
+                                layout="@layout/brain_row"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content" />
+                        </LinearLayout>
+
+                        <Button
+                            android:id="@+id/connect"
+                            style="@style/Button.Primary"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp"
+                            android:text="@string/connect" />
+
+                        <TextView
+                            style="@style/Text.Caption"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:gravity="center"
+                            android:text="@string/connect_note" />
+                    </LinearLayout>
+
+                    <!-- Shown while a camera session is active. -->
+                    <LinearLayout
+                        android:id="@+id/session"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <!-- Right under the picture; shown once the Pocket answers, so until then Cancel stays within reach. -->
+                        <LinearLayout
+                            android:id="@+id/cameraSection"
+                            style="@style/Card"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:baselineAligned="false"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:padding="20dp">
+
+                            <com.acerting.jibwing.CameraStick
+                                android:id="@+id/stick"
+                                android:layout_width="176dp"
+                                android:layout_height="176dp" />
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="center_horizontal"
+                                android:orientation="vertical">
+
+                                <FrameLayout
+                                    android:id="@+id/record"
+                                    android:layout_width="84dp"
+                                    android:layout_height="84dp"
+                                    android:background="@drawable/bg_record_ring"
+                                    android:clickable="true"
+                                    android:contentDescription="@string/record"
+                                    android:focusable="true">
+
+                                    <View
+                                        android:id="@+id/recordMark"
+                                        android:layout_width="64dp"
+                                        android:layout_height="64dp"
+                                        android:layout_gravity="center"
+                                        android:background="@drawable/bg_record_dot"
+                                        android:duplicateParentState="true" />
+                                </FrameLayout>
+
+                                <TextView
+                                    android:id="@+id/recordLabel"
+                                    style="@style/Text.Caption"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="8dp"
+                                    android:gravity="center"
+                                    android:textColor="@color/text_secondary" />
+
+                                <TextView
+                                    android:id="@+id/refresh"
+                                    style="@style/Text.Pill"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="18dp"
+                                    android:background="@drawable/bg_button_tonal"
+                                    android:clickable="true"
+                                    android:drawableStart="@drawable/ic_refresh"
+                                    android:drawableTint="@color/pad_icon"
+                                    android:focusable="true"
+                                    android:minHeight="48dp"
+                                    android:paddingStart="12dp"
+                                    android:paddingEnd="14dp"
+                                    android:text="@string/refresh_view"
+                                    android:textColor="@color/pad_icon" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            style="@style/Card"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <com.acerting.jibwing.CompanionOrb
+                                    android:id="@+id/orb"
+                                    android:layout_width="72dp"
+                                    android:layout_height="72dp" />
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="14dp"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        android:id="@+id/voiceTitle"
+                                        style="@style/Text.Headline"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content" />
+
+                                    <TextView
+                                        android:id="@+id/voiceDetail"
+                                        style="@style/Text.Detail"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="2dp" />
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <include
+                                android:id="@+id/brain"
+                                layout="@layout/brain_row"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp" />
+
+                            <!-- The Simple interface keeps the audio devices in Settings: this row says which are in use. -->
+                            <LinearLayout
+                                android:id="@+id/audioRow"
+                                style="@style/Row"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/bg_button_text"
+                                android:clickable="true"
+                                android:focusable="true">
+
+                                <ImageView
+                                    style="@style/RowIcon"
+                                    android:importantForAccessibility="no"
+                                    android:src="@drawable/ic_headset" />
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        style="@style/Text.RowTitle"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/audio_row" />
+
+                                    <TextView
+                                        android:id="@+id/audioDetail"
+                                        style="@style/Text.Detail"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content" />
+                                </LinearLayout>
+
+                                <ImageView
+                                    android:layout_width="24dp"
+                                    android:layout_height="24dp"
+                                    android:importantForAccessibility="no"
+                                    android:src="@drawable/ic_chevron_right"
+                                    android:tint="@color/text_tertiary" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                style="@style/Row"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content">
+
+                                <ImageView
+                                    style="@style/RowIcon"
+                                    android:importantForAccessibility="no"
+                                    android:src="@drawable/ic_eye" />
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        style="@style/Text.RowTitle"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/vision" />
+
+                                    <TextView
+                                        style="@style/Text.Detail"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/vision_detail" />
+                                </LinearLayout>
+
+                                <Switch
+                                    android:id="@+id/vision"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="12dp"
+                                    android:contentDescription="@string/vision" />
+
+                                <!-- The choice is fixed once a conversation starts: say which, instead of a greyed switch. -->
+                                <TextView
+                                    android:id="@+id/visionValue"
+                                    style="@style/Text.Pill"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="12dp"
+                                    android:visibility="gone" />
+                            </LinearLayout>
+
+                            <!-- Only for a brain that can watch the Pocket's video on its own. -->
+                            <LinearLayout
+                                android:id="@+id/coachingGroup"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical">
+
+                                <Switch
+                                    android:id="@+id/pocketCoaching"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:minHeight="48dp"
+                                    android:text="@string/pocket_coaching" />
+
+                                <TextView
+                                    style="@style/Text.Caption"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/pocket_coaching_detail" />
+                            </LinearLayout>
+
+                            <Button
+                                android:id="@+id/talk"
+                                style="@style/Button.Primary"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:text="@string/start_conversation" />
+                        </LinearLayout>
+
+                        <Button
+                            android:id="@+id/disconnect"
+                            style="@style/Button.Danger"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp"
+                            android:text="@string/disconnect" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Settings page only: how this app looks and behaves on this phone. -->
+                <LinearLayout
+                    android:id="@+id/appSettings"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <TextView
+                        style="@style/Text.Section"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/section_app" />
+
+                    <LinearLayout
+                        style="@style/Card"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/Text.RowTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/interface_title" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:background="@drawable/bg_segments"
+                            android:baselineAligned="false"
+                            android:orientation="horizontal"
+                            android:padding="3dp">
+
+                            <FrameLayout
+                                android:id="@+id/modeSimple"
+                                android:layout_width="0dp"
+                                android:layout_height="48dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_segment"
+                                android:clickable="true"
+                                android:contentDescription="@string/interface_simple"
+                                android:focusable="true">
+
+                                <TextView
+                                    style="@style/Segment"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center"
+                                    android:duplicateParentState="true"
+                                    android:importantForAccessibility="no"
+                                    android:text="@string/interface_simple" />
+                            </FrameLayout>
+
+                            <FrameLayout
+                                android:id="@+id/modeAdvanced"
+                                android:layout_width="0dp"
+                                android:layout_height="48dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_segment"
+                                android:clickable="true"
+                                android:contentDescription="@string/interface_advanced"
+                                android:focusable="true">
+
+                                <TextView
+                                    style="@style/Segment"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center"
+                                    android:duplicateParentState="true"
+                                    android:importantForAccessibility="no"
+                                    android:text="@string/interface_advanced" />
+                            </FrameLayout>
+                        </LinearLayout>
+
+                        <TextView
+                            style="@style/Text.Detail"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:text="@string/interface_note" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginTop="14dp"
+                            android:layout_marginBottom="6dp"
+                            android:background="@color/stroke" />
+
+                        <Switch
+                            android:id="@+id/keepScreenOn"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="48dp"
+                            android:text="@string/keep_screen_on"
+                            android:textColor="@color/text_primary" />
+
+                        <TextView
+                            style="@style/Text.Caption"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/keep_screen_on_detail" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- On the Settings page, and below the main controls in the Advanced interface. -->
+                <LinearLayout
+                    android:id="@+id/settingsSections"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <!-- The Pocket and the server are chosen while disconnected. -->
+                    <LinearLayout
+                        android:id="@+id/pocketSection"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/Text.Section"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/section_pocket" />
+
+                        <LinearLayout
+                            style="@style/Card"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/bg_segments"
+                                android:baselineAligned="false"
+                                android:orientation="horizontal"
+                                android:padding="3dp">
+
+                                <FrameLayout
+                                    android:id="@+id/modeUsb"
+                                    android:layout_width="0dp"
+                                    android:layout_height="48dp"
+                                    android:layout_weight="1"
+                                    android:background="@drawable/bg_segment"
+                                    android:clickable="true"
+                                    android:focusable="true">
+
+                                    <TextView
+                                        style="@style/Segment"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_gravity="center"
+                                        android:drawableStart="@drawable/ic_usb"
+                                        android:duplicateParentState="true"
+                                        android:text="@string/mode_usb" />
+                                </FrameLayout>
+
+                                <FrameLayout
+                                    android:id="@+id/modeWifi"
+                                    android:layout_width="0dp"
+                                    android:layout_height="48dp"
+                                    android:layout_weight="1"
+                                    android:background="@drawable/bg_segment"
+                                    android:clickable="true"
+                                    android:focusable="true">
+
+                                    <TextView
+                                        style="@style/Segment"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_gravity="center"
+                                        android:drawableStart="@drawable/ic_wifi"
+                                        android:duplicateParentState="true"
+                                        android:text="@string/mode_wifi" />
+                                </FrameLayout>
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/modeNote"
+                                style="@style/Text.Detail"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="12dp" />
+
+                            <LinearLayout
+                                android:id="@+id/wifiRow"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="12dp"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <EditText
+                                    android:id="@+id/address"
+                                    style="@style/Field"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:hint="@string/address_hint"
+                                    android:importantForAutofill="no"
+                                    android:inputType="textNoSuggestions|textCapCharacters" />
+
+                                <Button
+                                    android:id="@+id/scan"
+                                    style="@style/Button"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="8dp"
+                                    android:text="@string/find_pocket" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/wifiNote"
+                                style="@style/Text.Detail"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:textColor="@color/warning"
+                                android:visibility="gone" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/serverSection"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/Text.Section"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/section_server" />
+
+                        <LinearLayout
+                            style="@style/Card"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                style="@style/Row"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:paddingTop="0dp">
+
+                                <ImageView
+                                    style="@style/RowIcon"
+                                    android:importantForAccessibility="no"
+                                    android:src="@drawable/ic_cloud" />
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        android:id="@+id/serverTitle"
+                                        style="@style/Text.RowTitle"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content" />
+
+                                    <TextView
+                                        android:id="@+id/serverDetail"
+                                        style="@style/Text.Detail"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content" />
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:baselineAligned="false"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <Button
+                                    android:id="@+id/importPairing"
+                                    style="@style/Button"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:text="@string/import_pairing" />
+
+                                <Button
+                                    android:id="@+id/forgetPairing"
+                                    style="@style/Button.Text"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="8dp"
+                                    android:text="@string/forget_pairing" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/manualToggle"
+                                style="@style/Text.Caption"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:gravity="center_vertical"
+                                android:minHeight="48dp"
+                                android:text="@string/manual_pairing" />
+
+                            <LinearLayout
+                                android:id="@+id/manual"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:visibility="gone">
+
+                                <EditText
+                                    android:id="@+id/url"
+                                    style="@style/Field"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:hint="@string/server_url_hint"
+                                    android:importantForAutofill="no"
+                                    android:inputType="textUri|textNoSuggestions" />
+
+                                <EditText
+                                    android:id="@+id/token"
+                                    style="@style/Field"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="8dp"
+                                    android:hint="@string/token_hint"
+                                    android:importantForAutofill="no"
+                                    android:inputType="textPassword" />
+                            </LinearLayout>
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="1dp"
+                                android:layout_marginTop="8dp"
+                                android:background="@color/stroke" />
+
+                            <LinearLayout
+                                style="@style/Row"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content">
+
+                                <ImageView
+                                    style="@style/RowIcon"
+                                    android:importantForAccessibility="no"
+                                    android:src="@drawable/ic_signal" />
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        style="@style/Text.RowTitle"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/cellular" />
+
+                                    <TextView
+                                        style="@style/Text.Detail"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/cellular_detail" />
+                                </LinearLayout>
+
+                                <Switch
+                                    android:id="@+id/cellular"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="12dp"
+                                    android:contentDescription="@string/cellular" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/audioSection"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/Text.Section"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/section_audio" />
+
+                        <LinearLayout
+                            style="@style/Card"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:id="@+id/inputRoute"
+                                style="@style/Row"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/bg_button_text"
+                                android:clickable="true"
+                                android:focusable="true">
+
+                                <ImageView
+                                    style="@style/RowIcon"
+                                    android:importantForAccessibility="no"
+                                    android:src="@drawable/ic_headset" />
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        style="@style/Text.RowTitle"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/microphone" />
+
+                                    <TextView
+                                        android:id="@+id/inputValue"
+                                        style="@style/Text.Detail"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content" />
+                                </LinearLayout>
+
+                                <ImageView
+                                    android:layout_width="24dp"
+                                    android:layout_height="24dp"
+                                    android:importantForAccessibility="no"
+                                    android:src="@drawable/ic_chevron_right"
+                                    android:tint="@color/text_tertiary" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/outputRoute"
+                                style="@style/Row"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/bg_button_text"
+                                android:clickable="true"
+                                android:focusable="true">
+
+                                <ImageView
+                                    style="@style/RowIcon"
+                                    android:importantForAccessibility="no"
+                                    android:src="@drawable/ic_headset" />
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        style="@style/Text.RowTitle"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/speaker" />
+
+                                    <TextView
+                                        android:id="@+id/outputValue"
+                                        style="@style/Text.Detail"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content" />
+                                </LinearLayout>
+
+                                <ImageView
+                                    android:layout_width="24dp"
+                                    android:layout_height="24dp"
+                                    android:importantForAccessibility="no"
+                                    android:src="@drawable/ic_chevron_right"
+                                    android:tint="@color/text_tertiary" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <TextView
+                            style="@style/Text.Caption"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="@string/audio_detail" />
+                    </LinearLayout>
+
+                    <!-- What the AI speaks and the person's own instructions, for the next conversation. -->
+                    <LinearLayout
+                        android:id="@+id/aiSection"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/Text.Section"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/section_ai" />
+
+                        <LinearLayout
+                            style="@style/Card"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:id="@+id/aiLanguageRow"
+                                style="@style/Row"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/bg_button_text"
+                                android:clickable="true"
+                                android:focusable="true">
+
+                                <ImageView
+                                    style="@style/RowIcon"
+                                    android:importantForAccessibility="no"
+                                    android:src="@drawable/ic_translate" />
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        style="@style/Text.RowTitle"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/ai_language" />
+
+                                    <TextView
+                                        android:id="@+id/aiLanguageValue"
+                                        style="@style/Text.Detail"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content" />
+                                </LinearLayout>
+
+                                <ImageView
+                                    android:layout_width="24dp"
+                                    android:layout_height="24dp"
+                                    android:importantForAccessibility="no"
+                                    android:src="@drawable/ic_chevron_right"
+                                    android:tint="@color/text_tertiary" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/customInstructionsRow"
+                                style="@style/Row"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/bg_button_text"
+                                android:clickable="true"
+                                android:focusable="true">
+
+                                <ImageView
+                                    style="@style/RowIcon"
+                                    android:importantForAccessibility="no"
+                                    android:src="@drawable/ic_edit_note" />
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        style="@style/Text.RowTitle"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/custom_instructions" />
+
+                                    <TextView
+                                        android:id="@+id/customInstructionsValue"
+                                        style="@style/Text.Detail"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:ellipsize="end"
+                                        android:maxLines="2" />
+
+                                    <TextView
+                                        android:id="@+id/customInstructionsStatus"
+                                        style="@style/Text.Caption"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:visibility="gone" />
+                                </LinearLayout>
+
+                                <ImageView
+                                    android:layout_width="24dp"
+                                    android:layout_height="24dp"
+                                    android:importantForAccessibility="no"
+                                    android:src="@drawable/ic_chevron_right"
+                                    android:tint="@color/text_tertiary" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <TextView
+                            style="@style/Text.Caption"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="@string/ai_detail" />
+                    </LinearLayout>
+
+                    <TextView
+                        style="@style/Text.Section"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/section_commands" />
+
+                    <LinearLayout
+                        style="@style/Card"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <Switch
+                            android:id="@+id/commandHeadset"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="56dp"
+                            android:text="@string/command_headset"
+                            android:textColor="@color/text_primary" />
+
+                        <Switch
+                            android:id="@+id/commandConfirmation"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="56dp"
+                            android:text="@string/command_confirmation"
+                            android:textColor="@color/text_primary" />
+
+                        <TextView
+                            style="@style/Text.Caption"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:labelFor="@id/authorizationDuration"
+                            android:paddingTop="4dp"
+                            android:text="@string/command_period" />
+
+                        <Spinner
+                            android:id="@+id/authorizationDuration"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="56dp"
+                            android:spinnerMode="dropdown" />
+                    </LinearLayout>
+
+                    <TextView
+                        style="@style/Text.Caption"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/command_detail" />
+
+                    <TextView
+                        style="@style/Text.Section"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/section_phone_cameras" />
+
+                    <LinearLayout
+                        style="@style/Card"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <Switch
+                            android:id="@+id/phoneCameras"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="48dp"
+                            android:text="@string/phone_cameras"
+                            android:textColor="@color/text_primary" />
+
+                        <TextView
+                            style="@style/Text.Caption"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/phone_cameras_detail" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+</LinearLayout>

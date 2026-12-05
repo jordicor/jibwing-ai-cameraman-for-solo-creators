@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "jibwing"
+version = "0.2.0"
+description = "AI cameraman for solo creators. Your camera crew, even when you're filming alone."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{name = "Jordi Cor"}]
+dependencies = ["opticnerve[companion,vision,local-stt,keyring,chatgpt] @ https://github.com/jordicor/opticnerve/archive/refs/tags/v0.2.0.zip"]
+
+[project.scripts]
+jibwing = "jibwing:main"
+
+[project.urls]
+Homepage = "https://github.com/jordicor/jibwing-ai-cameraman-for-solo-creators"
+Source = "https://github.com/jordicor/jibwing-ai-cameraman-for-solo-creators"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/jibwing"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/README*", "/LICENSE", "/pyproject.toml"]

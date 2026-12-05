@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Debug builds only: renders fixed screen states for design review, with no camera or server. -->
+        <activity android:name=".ScreenPreviewActivity" android:exported="true"/>
+    </application>
+</manifest>

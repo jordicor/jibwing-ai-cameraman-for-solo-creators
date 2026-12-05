@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A dusk street with someone in it: the hidden preview's stand-in picture and the design harness's synthetic frame.
+     Drawn, so no private picture is ever bundled. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="160dp"
+    android:height="90dp"
+    android:viewportWidth="1280"
+    android:viewportHeight="720">
+    <path android:pathData="M0,0H1280V470H0z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="0"
+                android:startY="0"
+                android:endX="0"
+                android:endY="470"
+                android:startColor="#FF1B2A4A"
+                android:centerColor="#FF6B4A6E"
+                android:endColor="#FFE38B5A" />
+        </aapt:attr>
+    </path>
+    <path android:fillColor="#FFFFD39A" android:pathData="M750,430a70,70 0,1 0,140,0a70,70 0,1 0,-140,0z" />
+    <path android:fillColor="#FF2A2433" android:pathData="M0,420H1280V720H0z" />
+    <path android:fillColor="#FF1C1824" android:pathData="M0,250H180V470H0zM170,300H320V470H170zM330,200H470V470H330zM980,260H1110V470H980zM1100,180H1280V470H1100z" />
+    <path android:fillColor="#FFFFC56B" android:pathData="M18,274h16v22h-16zM98,274h16v22h-16zM18,318h16v22h-16zM98,318h16v22h-16zM18,362h16v22h-16zM98,362h16v22h-16zM18,406h16v22h-16zM98,406h16v22h-16zM188,324h16v22h-16zM228,324h16v22h-16zM188,368h16v22h-16zM228,368h16v22h-16zM188,412h16v22h-16zM228,412h16v22h-16zM388,224h16v22h-16zM388,268h16v22h-16zM388,312h16v22h-16zM388,356h16v22h-16zM388,400h16v22h-16zM998,284h16v22h-16zM1078,284h16v22h-16zM998,328h16v22h-16zM1078,328h16v22h-16zM998,372h16v22h-16zM1078,372h16v22h-16zM998,416h16v22h-16zM1078,416h16v22h-16zM1118,204h16v22h-16zM1198,204h16v22h-16zM1118,248h16v22h-16zM1198,248h16v22h-16zM1118,292h16v22h-16zM1198,292h16v22h-16zM1118,336h16v22h-16zM1198,336h16v22h-16zM1118,380h16v22h-16zM1198,380h16v22h-16zM1118,424h16v22h-16zM1198,424h16v22h-16z" />
+    <path android:fillColor="#FF110E16" android:pathData="M526,470a34,34 0,1 0,68,0a34,34 0,1 0,-68,0zM552,500h16a30,30 0,0 1,30,30v100a30,30 0,0 1,-30,30h-16a30,30 0,0 1,-30,-30v-100a30,30 0,0 1,30,-30z" />
+</vector>

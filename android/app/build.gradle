@@ -1,0 +1,39 @@
+plugins { id 'com.android.application' }
+// The repository root holds ../protocol.json, generated from the engine's canonical
+// contract. -PopticnerveContract=PATH builds against another copy of that contract.
+def contractFile = rootProject.file(providers.gradleProperty('opticnerveContract').getOrElse('../protocol.json'))
+if (!contractFile.isFile()) throw new GradleException('Missing Opticnerve protocol contract: ' + contractFile)
+def wireVersion = new groovy.json.JsonSlurper().parse(contractFile).protocol_version
+if (!(wireVersion instanceof Integer) || wireVersion < 1) throw new GradleException('Invalid protocol version')
+android {
+    namespace 'com.acerting.jibwing'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.acerting.jibwing'
+        minSdk 33
+        targetSdk 34
+        versionCode 2
+        versionName '0.2.0'
+        buildConfigField 'int', 'PROTOCOL_VERSION', wireVersion.toString()
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    buildTypes { release { minifyEnabled false } }
+    buildFeatures { buildConfig true }
+}
+dependencies {
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    testImplementation 'junit:junit:4.13.2'
+}
+
+// Preserve the application license and protocol attributions in the standalone APK.
+def licenseAssetsDirectory = layout.buildDirectory.dir('generated/licenseAssets')
+def prepareLicenseAssets = tasks.register('prepareLicenseAssets', Sync) {
+    from rootProject.file('../LICENSE')
+    from rootProject.file('THIRD_PARTY_NOTICES.md')
+    into licenseAssetsDirectory
+}
+android.sourceSets.main.assets.srcDir(licenseAssetsDirectory)
+tasks.named('preBuild').configure { dependsOn prepareLicenseAssets }

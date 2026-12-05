@@ -1,0 +1,13 @@
+.env
+.venv/
+dist/
+build/
+*.egg-info/
+__pycache__/
+*.pyc
+*.token
+*pairing*.json
+*.jks
+*.keystore
+*.p12
+*keystore*.properties
