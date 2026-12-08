@@ -116,7 +116,7 @@ Importiere die Kopplungsdatei in der App, verbinde die Pocket, starte ein Gespr�
 
 Die Anleitungen sind auf Englisch.
 
-Jibwing ist ein kleines Python-Paket, fest an Opticnerve v0.2.0 gebunden, plus die Android-App. [Opticnerve](https://github.com/jordicor/opticnerve) ist die offene Engine, die Kamera-Augen mit KI-Gehirnen verbindet, und [Camkin](https://github.com/jordicor/camkin) nutzt sie für Heimkameras. Nichts an der Engine bleibt unter Verschluss.
+Auf `main` ist Jibwing ein kleines Python-Paket, fest an Opticnerve v0.3.0 gebunden, plus die Android-App. [Opticnerve](https://github.com/jordicor/opticnerve) ist die offene Engine, die Kamera-Augen mit KI-Gehirnen verbindet, und [MyCamIsAlive](https://github.com/jordicor/mycamisalive) nutzt sie für Heimkameras. Nichts an der Engine bleibt unter Verschluss.
 
 ## Lizenz und Mitwirken
 

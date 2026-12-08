@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 authors = [{name = "Jordi Cor"}]
-dependencies = ["opticnerve[companion,vision,local-stt,keyring,chatgpt] @ https://github.com/jordicor/opticnerve/archive/refs/tags/v0.2.0.zip"]
+dependencies = ["opticnerve[companion,vision,local-stt,keyring,chatgpt] @ https://github.com/jordicor/opticnerve/archive/refs/tags/v0.3.0.zip"]
 
 [project.scripts]
 jibwing = "jibwing:main"

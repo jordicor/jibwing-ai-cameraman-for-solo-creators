@@ -116,7 +116,7 @@ jibwing start --gateway --provider elevenlabs --public-url wss://YOUR_SERVER/ses
 
 이 가이드는 영어로 되어 있어요.
 
-Jibwing은 Opticnerve v0.2.0에 고정된 작은 Python 패키지와 Android 앱으로 이루어져 있어요. [Opticnerve](https://github.com/jordicor/opticnerve)는 카메라의 눈과 AI의 두뇌를 연결하는 오픈 엔진이고, [Camkin](https://github.com/jordicor/camkin)은 이 엔진을 가정용 카메라에 써요. 엔진에 비공개로 막아 둔 부분은 없어요.
+`main` 브랜치의 Jibwing은 Opticnerve v0.3.0에 고정된 작은 Python 패키지와 Android 앱으로 이루어져 있어요. [Opticnerve](https://github.com/jordicor/opticnerve)는 카메라의 눈과 AI의 두뇌를 연결하는 오픈 엔진이고, [MyCamIsAlive](https://github.com/jordicor/mycamisalive)는 이 엔진을 가정용 카메라에 써요. 엔진에 비공개로 막아 둔 부분은 없어요.
 
 ## 라이선스와 기여
 

@@ -26,10 +26,13 @@ uv tool install "jibwing @ https://github.com/jordicor/jibwing-ai-cameraman-for-
 jibwing --version
 ```
 
-The installer fetches Opticnerve v0.2.0 and its pinned ai-json-cleanroom revision from GitHub.
+Jibwing v0.2.0 installs Opticnerve v0.2.0 and its pinned ai-json-cleanroom revision from GitHub.
 Other Python dependencies come from the normal package index. Install the APK attached to the same Jibwing release.
 The APK, the server and the pairing file must share one protocol version (`protocol.json`);
 a mismatch is rejected clearly.
+
+To run the current server source with Opticnerve v0.3.0, clone this repository
+and run `uv sync` followed by `uv run jibwing --version`.
 
 A checkout of the Jibwing repository uses `uv sync` and `uv run jibwing ...`;
 both use the same GitHub dependency pins.
