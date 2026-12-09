@@ -94,7 +94,7 @@ Jibwing 자체는 무료예요. AI 제공업체가 사용한 만큼 요금을 �
 릴리스에서 서버와 엔진을 설치해요.
 
 ```sh
-uv tool install "jibwing @ https://github.com/jordicor/jibwing-ai-cameraman-for-solo-creators/archive/refs/tags/v0.2.0.zip"
+uv tool install "jibwing @ https://github.com/jordicor/jibwing-ai-cameraman-for-solo-creators/archive/refs/tags/v0.2.1.zip"
 ```
 
 그다음 같은 [GitHub 릴리스](https://github.com/jordicor/jibwing-ai-cameraman-for-solo-creators/releases)의 APK를 휴대폰에 설치해요. HTTPS/WSS 경로를 준비했다면 서버를 설정하고 시작해요(주소와 파일 경로는 바꿔 주세요).
@@ -116,7 +116,7 @@ jibwing start --gateway --provider elevenlabs --public-url wss://YOUR_SERVER/ses
 
 이 가이드는 영어로 되어 있어요.
 
-`main` 브랜치의 Jibwing은 Opticnerve v0.3.0에 고정된 작은 Python 패키지와 Android 앱으로 이루어져 있어요. [Opticnerve](https://github.com/jordicor/opticnerve)는 카메라의 눈과 AI의 두뇌를 연결하는 오픈 엔진이고, [MyCamIsAlive](https://github.com/jordicor/mycamisalive)는 이 엔진을 가정용 카메라에 써요. 엔진에 비공개로 막아 둔 부분은 없어요.
+Jibwing은 Opticnerve v0.3.0에 고정된 작은 Python 패키지와 Android 앱으로 이루어져 있어요. [Opticnerve](https://github.com/jordicor/opticnerve)는 카메라의 눈과 AI의 두뇌를 연결하는 오픈 엔진이고, [MyCamIsAlive](https://github.com/jordicor/mycamisalive)는 이 엔진을 가정용 카메라에 써요. 엔진에 비공개로 막아 둔 부분은 없어요.
 
 ## 라이선스와 기여
 

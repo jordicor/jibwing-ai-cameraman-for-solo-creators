@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "jibwing"
-version = "0.2.0"
+version = "0.2.1"
 description = "AI cameraman for solo creators. Your camera crew, even when you're filming alone."
 readme = "README.md"
 requires-python = ">=3.11"

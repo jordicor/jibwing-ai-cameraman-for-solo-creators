@@ -94,7 +94,7 @@ Probado con los móviles Galaxy S25 Ultra y Galaxy S22 Ultra, una DJI Osmo Pocke
 Instala el servidor y su motor desde la versión publicada:
 
 ```sh
-uv tool install "jibwing @ https://github.com/jordicor/jibwing-ai-cameraman-for-solo-creators/archive/refs/tags/v0.2.0.zip"
+uv tool install "jibwing @ https://github.com/jordicor/jibwing-ai-cameraman-for-solo-creators/archive/refs/tags/v0.2.1.zip"
 ```
 
 Después instala en tu móvil el APK de esa misma [versión en GitHub](https://github.com/jordicor/jibwing-ai-cameraman-for-solo-creators/releases). Con la ruta HTTPS/WSS lista, configura y arranca el servidor (sustituye la dirección y la ruta del archivo):
@@ -116,7 +116,7 @@ Importa el archivo de emparejamiento en la app, conecta la Pocket, empieza una c
 
 Estas guías están en inglés.
 
-En `main`, Jibwing es un pequeño paquete de Python fijado a Opticnerve v0.3.0, más la app de Android. [Opticnerve](https://github.com/jordicor/opticnerve) es el motor abierto que conecta los ojos de una cámara con cerebros de IA, y [MyCamIsAlive](https://github.com/jordicor/mycamisalive) lo usa para cámaras domésticas. Nada del motor queda bloqueado.
+Jibwing es un pequeño paquete de Python fijado a Opticnerve v0.3.0, más la app de Android. [Opticnerve](https://github.com/jordicor/opticnerve) es el motor abierto que conecta los ojos de una cámara con cerebros de IA, y [MyCamIsAlive](https://github.com/jordicor/mycamisalive) lo usa para cámaras domésticas. Nada del motor queda bloqueado.
 
 ## Licencia y contribuciones
 

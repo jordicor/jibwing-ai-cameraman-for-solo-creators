@@ -22,16 +22,16 @@ Internet Wi-Fi available. The server does not have to be in the same place as th
 ## Install the matching release
 
 ```sh
-uv tool install "jibwing @ https://github.com/jordicor/jibwing-ai-cameraman-for-solo-creators/archive/refs/tags/v0.2.0.zip"
+uv tool install "jibwing @ https://github.com/jordicor/jibwing-ai-cameraman-for-solo-creators/archive/refs/tags/v0.2.1.zip"
 jibwing --version
 ```
 
-Jibwing v0.2.0 installs Opticnerve v0.2.0 and its pinned ai-json-cleanroom revision from GitHub.
+Jibwing v0.2.1 installs Opticnerve v0.3.0 and its pinned ai-json-cleanroom revision from GitHub.
 Other Python dependencies come from the normal package index. Install the APK attached to the same Jibwing release.
 The APK, the server and the pairing file must share one protocol version (`protocol.json`);
 a mismatch is rejected clearly.
 
-To run the current server source with Opticnerve v0.3.0, clone this repository
+To run the server from source, clone this repository
 and run `uv sync` followed by `uv run jibwing --version`.
 
 A checkout of the Jibwing repository uses `uv sync` and `uv run jibwing ...`;
@@ -245,8 +245,8 @@ Other optional Python libraries stay optional: for an advanced path, add the
 corresponding engine extra to the same tool environment, for example:
 
 ```sh
-uv tool install "jibwing @ https://github.com/jordicor/jibwing-ai-cameraman-for-solo-creators/archive/refs/tags/v0.2.0.zip" \
-  --with "opticnerve[mcp] @ https://github.com/jordicor/opticnerve/archive/refs/tags/v0.2.0.zip"
+uv tool install "jibwing @ https://github.com/jordicor/jibwing-ai-cameraman-for-solo-creators/archive/refs/tags/v0.2.1.zip" \
+  --with "opticnerve[mcp] @ https://github.com/jordicor/opticnerve/archive/refs/tags/v0.3.0.zip"
 ```
 
 The dependency must match the product profile's engine version. See the engine's

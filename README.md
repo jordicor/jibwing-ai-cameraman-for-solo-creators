@@ -94,7 +94,7 @@ Tested with Galaxy S25 Ultra and Galaxy S22 Ultra phones, a DJI Osmo Pocket 3 an
 Install the server and its engine from the release:
 
 ```sh
-uv tool install "jibwing @ https://github.com/jordicor/jibwing-ai-cameraman-for-solo-creators/archive/refs/tags/v0.2.0.zip"
+uv tool install "jibwing @ https://github.com/jordicor/jibwing-ai-cameraman-for-solo-creators/archive/refs/tags/v0.2.1.zip"
 ```
 
 Then install the APK from the same [GitHub release](https://github.com/jordicor/jibwing-ai-cameraman-for-solo-creators/releases) on your phone. With the HTTPS/WSS route in place, configure and start the server (replace the address and the file path):
@@ -114,7 +114,7 @@ Import the pairing file in the app, connect the Pocket, start a conversation and
 - [The Android app](docs/app.md): its screens, setup and audio routing.
 - [Companion reference](docs/companion.md): the conversation, its providers and the AI's tools.
 
-On `main`, Jibwing is a small Python package pinned to Opticnerve v0.3.0, plus the Android app. [Opticnerve](https://github.com/jordicor/opticnerve) is the open engine that connects camera eyes to AI brains, and [MyCamIsAlive](https://github.com/jordicor/mycamisalive) uses it for home cameras. Nothing in the engine is locked away.
+Jibwing is a small Python package pinned to Opticnerve v0.3.0, plus the Android app. [Opticnerve](https://github.com/jordicor/opticnerve) is the open engine that connects camera eyes to AI brains, and [MyCamIsAlive](https://github.com/jordicor/mycamisalive) uses it for home cameras. Nothing in the engine is locked away.
 
 ## License and contributing
 
