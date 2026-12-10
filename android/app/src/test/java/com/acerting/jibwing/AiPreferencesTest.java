@@ -7,6 +7,8 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 public class AiPreferencesTest {
+    private static AiPreferences.Review review(String text){return new AiPreferences.Review(text, "");}
+
     @Test public void everyLanguageHasACodeAndItsOwnNameAndChineseIsLeftOut() {
         assertEquals(AiPreferences.CODES.length,AiPreferences.NATIVE.length);
         Set<String> codes=new HashSet<>(Set.of(AiPreferences.CODES));
@@ -25,28 +27,28 @@ public class AiPreferencesTest {
         assertFalse(ai.custom("Call me Sam."));
         assertEquals(AiPreferences.Status.UNCHECKED,screen.status());
         assertTrue(ai.needsCheck());
-        ai.checking("Call me Sam.");
+        ai.checking(review("Call me Sam."));
         assertEquals(AiPreferences.Status.CHECKING,screen.status());
         // A check running is not asked for again.
         assertFalse(screen.needsCheck());
         // A connection that closes before the answer leaves the text for the next one.
-        ai.stopChecking("Call me Sam.");
+        ai.stopChecking(review("Call me Sam."));
         assertEquals(AiPreferences.Status.UNCHECKED,screen.status());
         assertTrue(ai.needsCheck());
-        ai.checking("Call me Sam.");
-        assertTrue(ai.verdict("Call me Sam.",true,""));
+        ai.checking(review("Call me Sam."));
+        assertTrue(ai.verdict(review("Call me Sam."),true,""));
         assertEquals(AiPreferences.Status.ACCEPTED,screen.status());
         assertFalse(ai.needsCheck());
-        assertFalse(ai.verdict("Call me Sam.",true,""));
+        assertFalse(ai.verdict(review("Call me Sam."),true,""));
         // A verdict on a text the person changed since changes nothing.
         assertTrue(screen.custom("Be a pirate."));
-        assertFalse(ai.verdict("Call me Sam.",false,"No."));
+        assertFalse(ai.verdict(review("Call me Sam."),false,"No."));
         assertEquals(AiPreferences.Status.UNCHECKED,ai.status());
-        assertTrue(ai.failed("Be a pirate.","The review gave no verdict in time"));
+        assertTrue(ai.failed(review("Be a pirate."),"The review gave no verdict in time"));
         assertEquals(AiPreferences.Status.UNCHECKED,screen.status());
         assertEquals("The review gave no verdict in time",screen.reason());
         assertTrue(ai.needsCheck());
-        assertTrue(ai.verdict("Be a pirate.",false,"Not allowed."));
+        assertTrue(ai.verdict(review("Be a pirate."),false,"Not allowed."));
         assertEquals(AiPreferences.Status.REJECTED,screen.status());
         assertEquals("Not allowed.",screen.reason());
         // A new text starts unchecked, without the old reason.
@@ -63,19 +65,46 @@ public class AiPreferencesTest {
     @Test public void aCheckOfAnOldTextNeverHoldsTheNewOneAndAFailureKeepsAVerdict() {
         MemoryPreferences saved=new MemoryPreferences();
         AiPreferences ai=new AiPreferences(saved);
-        ai.custom("Call me Sam.");ai.checking("Call me Sam.");
+        ai.custom("Call me Sam.");ai.checking(review("Call me Sam."));
         // Cleared while its check runs: the same text saved again waits for a check of its own.
         ai.custom("");
-        assertFalse(ai.verdict("Call me Sam.",true,""));
+        assertFalse(ai.verdict(review("Call me Sam."),true,""));
         ai.custom("Call me Sam.");
         assertEquals(AiPreferences.Status.UNCHECKED,ai.status());
         assertTrue(ai.needsCheck());
         // Two checks of one text: the one that fails after the other's verdict changes nothing.
-        ai.checking("Call me Sam.");
-        assertTrue(ai.verdict("Call me Sam.",true,""));
-        assertFalse(ai.failed("Call me Sam.","The review gave no verdict in time"));
+        ai.checking(review("Call me Sam."));
+        assertTrue(ai.verdict(review("Call me Sam."),true,""));
+        assertFalse(ai.failed(review("Call me Sam."),"The review gave no verdict in time"));
         assertEquals(AiPreferences.Status.ACCEPTED,ai.status());
         assertEquals("",ai.reason());
+    }
+
+    @Test public void changingServerOrBrainDiscardsOldVerdictsAndLateReplies() {
+        MemoryPreferences saved=new MemoryPreferences();
+        AiPreferences ai=new AiPreferences(saved),screen=new AiPreferences(saved);
+        ai.custom("Call me Sam.");ai.language("es-ES");ai.context("wss://first.example/session","gemini:live");
+        AiPreferences.Review first=ai.review();
+        assertTrue(ai.verdict(first,true,""));
+        assertEquals(AiPreferences.Status.ACCEPTED,screen.status());
+
+        screen.context("wss://first.example/session","xai:live");
+        assertTrue(ai.needsCheck());assertEquals("Call me Sam.",ai.custom());assertEquals("es-ES",ai.language());
+        AiPreferences.Review second=ai.review();ai.checking(second);
+        assertFalse(ai.verdict(first,false,"Old rejection"));
+        assertFalse(ai.failed(first,"Old failure"));ai.stopChecking(first);
+        assertEquals(AiPreferences.Status.CHECKING,screen.status());
+        assertTrue(ai.failed(second,"No reviewer for this brain"));
+        assertEquals(AiPreferences.Status.UNCHECKED,screen.status());
+        assertEquals("No reviewer for this brain",screen.reason());
+
+        assertTrue(ai.verdict(second,false,"Rejected here"));
+        screen.context("wss://second.example/session","xai:live");
+        assertTrue(ai.needsCheck());assertEquals("",screen.reason());
+        assertFalse(ai.verdict(second,true,""));
+        assertTrue(ai.verdict(ai.review(),true,""));
+        screen.context("wss://second.example/session","xai:live");
+        assertEquals(AiPreferences.Status.ACCEPTED,screen.status());
     }
 
     @Test public void labelsShowTheOwnNameThenTheScreensNameForItOnce() {

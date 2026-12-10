@@ -144,7 +144,7 @@
     <string name="starting_conversation">%1$s との会話を開始しています…</string>
     <string name="pairing_invalid">保存されているペアリング情報が無効です。有効なファイルを読み込むか、ペアリングを解除してください。</string>
     <string name="pairing_saved">ペアリング情報をアプリ内に保存しました。読み込んだファイルのコピーがほかの場所に残っていれば、削除してください。</string>
-    <string name="pairing_import_failed">ペアリングファイルを読み込めません。対応する Jibwing サーバーから新しいペアリングファイル（プロトコル %1$d）を書き出し、URL とトークンを確認してください。</string>
+    <string name="pairing_import_failed">ペアリングファイルを読み込めません。ファイルに有効なサーバー URL とトークンが含まれていることを確認してください。</string>
     <string name="brains_unknown_status">一度接続すると、AI サーバーで使える音声 AI を取得できます。</string>
     <string name="provider">提供元</string>
     <string name="vendor_model">%1$s のモデル</string>

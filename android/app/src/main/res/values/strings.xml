@@ -149,7 +149,7 @@
     <string name="starting_conversation">Starting a conversation with %1$s…</string>
     <string name="pairing_invalid">Saved pairing is invalid. Import a valid file or forget this server.</string>
     <string name="pairing_saved">Server pairing saved privately. Delete any shared copy of the imported file.</string>
-    <string name="pairing_import_failed">Cannot import pairing. Export a new pairing file (protocol %1$d) from the matching Jibwing server and check its URL and token.</string>
+    <string name="pairing_import_failed">Cannot import pairing. Check that the file contains a valid server URL and token.</string>
     <string name="brains_unknown_status">Connect once to get the voice brains your server offers.</string>
     <string name="provider">Provider</string>
     <string name="vendor_model">%1$s model</string>

@@ -222,13 +222,12 @@ public final class MainActivity extends Activity {
             loadPairing(bytes);
             try(java.io.OutputStream saved=openFileOutput("server-pairing.json",MODE_PRIVATE)){saved.write(bytes);}
             update(getString(R.string.pairing_saved));
-        }catch(Exception error){update(getString(R.string.pairing_import_failed,BuildConfig.PROTOCOL_VERSION));}
+        }catch(Exception error){update(getString(R.string.pairing_import_failed));}
     }
     private File pairingFile(){return new File(getFilesDir(),"server-pairing.json");}
     private void loadPairing(byte[] bytes) throws Exception {
         if(bytes.length>4096)throw new IllegalArgumentException("The pairing file is too large");
         JSONObject pairing=new JSONObject(new String(bytes,StandardCharsets.UTF_8));
-        Handshake.require(pairing.opt("version"));
         String server=pairing.getString("url"),secret=pairing.getString("token");
         java.net.URI uri=java.net.URI.create(server);
         if(!"wss".equals(uri.getScheme())||uri.getHost()==null||uri.getUserInfo()!=null||uri.getQuery()!=null||uri.getFragment()!=null||!"/session".equals(uri.getPath()))
@@ -298,6 +297,7 @@ public final class MainActivity extends Activity {
                 // The label stays with the pick: if the server stops offering it, the screen still names it.
                 String label=models.stream().filter(brain->brain.id.equals(id)).findFirst().orElseThrow().label;
                 Brains.pick(this,id,label);update(null);
+                if(service!=null&&ai.needsCheck())service.checkCustomInstructions();
             });
     }
     private static int distinct(List<Gateway.Brain> brains,java.util.function.Function<Gateway.Brain,String> key) {
@@ -331,7 +331,6 @@ public final class MainActivity extends Activity {
         state.settingsPage=settingsPage;state.advanced=settings.getBoolean("advanced",false);
         state.address=screen.address.getText().toString().trim();state.serverHost=serverHost();
         state.tokenReady=screen.token.getText().toString().trim().length()>=32;
-        state.aiLanguage=ai.language();state.custom=ai.custom();state.customStatus=ai.status();state.customReason=ai.reason();
         if(service!=null) {
             state.ready=service.ready();state.talking=service.talking();state.controlsReady=service.controlsReady();state.canRecord=service.canRecord();
             state.camera=service.cameraState();state.preview=state.showPreview?service.preview():null;state.voicePhase=service.voicePhase();
@@ -347,6 +346,8 @@ public final class MainActivity extends Activity {
             if(state.brainsKnown&&state.brain==null)state.missingBrain=Brains.pickedLabel(this);
             state.message=message;
         }
+        ai.context(screen.url.getText().toString().trim(),state.brain==null?Brains.picked(this):state.brain.id);
+        state.aiLanguage=ai.language();state.custom=ai.custom();state.customStatus=ai.status();state.customReason=ai.reason();
         screen.render(state);
         suggestion.show(active?service.suggestion():null);
         screen.connect.setEnabled(!active);

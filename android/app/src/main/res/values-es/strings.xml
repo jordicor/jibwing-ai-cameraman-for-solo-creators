@@ -144,7 +144,7 @@
     <string name="starting_conversation">Iniciando conversación con %1$s…</string>
     <string name="pairing_invalid">La vinculación guardada no es válida. Importa un archivo válido u olvida este servidor.</string>
     <string name="pairing_saved">Vinculación guardada solo en este teléfono. Borra cualquier otra copia del archivo importado.</string>
-    <string name="pairing_import_failed">No se puede importar la vinculación. Exporta un archivo nuevo (protocolo %1$d) desde un servidor de Jibwing compatible y comprueba su URL y su token.</string>
+    <string name="pairing_import_failed">No se puede importar la vinculación. Comprueba que el archivo contiene una URL de servidor y un token válidos.</string>
     <string name="brains_unknown_status">Conéctate una vez para ver qué IA de voz ofrece tu servidor.</string>
     <string name="provider">Proveedor</string>
     <string name="vendor_model">Modelo de %1$s</string>

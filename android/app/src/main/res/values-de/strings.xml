@@ -144,7 +144,7 @@
     <string name="starting_conversation">Gespräch mit %1$s wird gestartet…</string>
     <string name="pairing_invalid">Die gespeicherte Kopplung ist ungültig. Importiere eine gültige Datei oder entferne diesen Server.</string>
     <string name="pairing_saved">Serverkopplung privat in der App gespeichert. Lösche alle anderen Kopien der importierten Datei.</string>
-    <string name="pairing_import_failed">Kopplung kann nicht importiert werden. Exportiere auf dem passenden Jibwing-Server eine neue Kopplungsdatei (Protokoll %1$d) und prüfe die URL und den Kopplungstoken.</string>
+    <string name="pairing_import_failed">Kopplung kann nicht importiert werden. Prüfe, ob die Datei eine gültige Server-URL und einen gültigen Token enthält.</string>
     <string name="brains_unknown_status">Verbinde dich einmal, um die Sprach-KIs deines Servers zu laden.</string>
     <string name="provider">Anbieter</string>
     <string name="vendor_model">%1$s-Modell</string>

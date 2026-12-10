@@ -17,7 +17,7 @@ Shared camera, voice, perception and memory code lives in
 - Tests: `uv run python -m unittest discover -s tests`.
 - Run `jibwing --version` and `jibwing start --help` for safe launcher checks.
 - `src/jibwing/help/` is the guide the AI looks up with `app_help`: English Markdown articles with a small
-  header (Opticnerve's `companion/app_help.py` validates them at startup). Update it when asked, or after a
+  header (Opticnerve validates functional fields at startup; product tests check editorial dates). Update it when asked, or after a
   very notable change to the app or to what the AI can do, not after every small tweak; set `last_reviewed`
   on the articles you touch.
 - Android: `cd android` then `bash gradlew assembleDebug testDebugUnitTest lintDebug`. This builds without touching hardware.

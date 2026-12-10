@@ -3,7 +3,7 @@ id: ai_language_and_instructions
 title: The AI's language and custom instructions
 keywords: language, app language, interface language, menus in, speak, answer in, spanish, english, other language, translate, accent, match how I speak, ai language, custom instructions, personality, character, role, tone, style, preferences, persona, call me, nickname, not accepted, rejected
 related: main_screen, conversation, voice_brains, privacy_and_data
-last_reviewed: 2026-12-03
+last_reviewed: 2026-12-09
 ---
 
 ## Short answer
@@ -12,7 +12,7 @@ Settings, AI has two settings for the next conversation. AI language: Match how 
 in the language each person speaks; pick one language instead and the AI always answers in it. Custom
 instructions: free text telling the AI how to talk and help you, such as a character to play, a tone, a name
 to call you or the kind of advice you want. The AI server has a capable AI model check custom instructions
-once before the AI follows them.
+before the AI follows them, reusing that review while its rules and reviewer stay the same.
 
 ## AI language
 
@@ -40,7 +40,8 @@ once before the AI follows them.
   consent or confirmation rules, or the AI language, and cannot make it reveal its own instructions: text
   that tries is not accepted. The AI may repeat your custom instructions to you.
 - When they are checked: saved while connected, at once; saved offline, at the next connection; at the
-  latest when a conversation starts. Each text is checked only once.
+  latest when a conversation starts. Each text is checked once per reviewer. Choosing a different voice AI
+  may require another reviewer; a change to one reviewer does not invalidate other reviewers' checks.
 - The Custom instructions row shows the text and, below it, Checking with your AI server, Checked when you
   next connect, Not checked yet with the reason, or Not accepted with the reason. Nothing below the text
   means they were accepted.

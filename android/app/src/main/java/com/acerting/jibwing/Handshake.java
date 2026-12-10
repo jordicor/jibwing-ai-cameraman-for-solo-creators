@@ -6,7 +6,7 @@ final class Handshake {
         if (!(version instanceof Integer || version instanceof Long)
                 || ((Number) version).longValue() != BuildConfig.PROTOCOL_VERSION) {
             throw new IllegalArgumentException("Protocol mismatch. Jibwing requires protocol "
-                + BuildConfig.PROTOCOL_VERSION + ". Install matching APK and server releases and export a new pairing file.");
+                + BuildConfig.PROTOCOL_VERSION + ". Install matching APK and server releases.");
         }
     }
 }

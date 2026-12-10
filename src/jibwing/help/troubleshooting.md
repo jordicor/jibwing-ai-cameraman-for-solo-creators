@@ -3,7 +3,7 @@ id: troubleshooting
 title: Common problems and what to check
 keywords: problem, not working, error, fails, broken, can't connect, cannot connect, amber, disconnected, no picture, no sound, can't hear, cannot hear, voice ended, stopped, protocol, old version, no internet, pocket off, turned off, tracking unavailable, can't see
 related: connect_pocket, ai_server, conversation, audio_routes, voice_brains
-last_reviewed: 2026-12-03
+last_reviewed: 2026-12-09
 ---
 
 ## Short answer
@@ -20,8 +20,8 @@ Start conversation opens a new one.
   other USB camera apps.
 - The server cannot be reached over Wi-Fi mode: turn on Use cellular data; many phones cannot use Internet
   Wi-Fi while connected to the Pocket's Wi-Fi.
-- Version or protocol message: the app and the server must be the same release; import a new pairing file
-  from the matching server.
+- Version or protocol message: install matching app and server releases. Export a new pairing file only
+  if the server URL or token has changed.
 - No voice brains to choose: connect once so the phone learns the server's brains.
 - The AI cannot see: turn on Share camera views before starting, or choose a brain not marked voice only.
 - The voice stopped: the message says why (time limit, a call, another app took the audio, a disconnected

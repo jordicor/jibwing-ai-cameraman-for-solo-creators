@@ -59,7 +59,7 @@ final class Gateway implements PhoneAudio.Sender {
     private volatile List<Brain> brains=List.of();
     private final AiPreferences ai;
     // Custom instructions sent for a check, by request id; "start" holds the ones the last conversation started with.
-    private final Map<String,String> customChecks=new ConcurrentHashMap<>();
+    private final Map<String,AiPreferences.Review> customChecks=new ConcurrentHashMap<>();
     private int customCheck;
     /** A voice the server offers: a live voice (Gemini Live, OpenAI Live), or an ElevenLabs agent whose model has a
      *  provider (vendor: Claude, GPT…) and a name among its models (choice: Opus 5.5). */
@@ -200,7 +200,7 @@ final class Gateway implements PhoneAudio.Sender {
                 brains=offered;maxMinutes=message.optDouble("max_minutes",0);ready=true;
                 log.accept(string(R.string.camera_connected));
                 // Saved while offline: the server checks them now, not when a conversation is about to start.
-                if(ai.needsCheck())checkCustomInstructions();
+                checkCustomInstructions();
                 break;
             }
             case "audio_config": {
@@ -254,15 +254,15 @@ final class Gateway implements PhoneAudio.Sender {
                 break;
             }
             case "custom_instructions_review": {
-                String text=customChecks.remove(message.getString("id"));
-                if(text==null)throw new IllegalStateException("Unexpected custom instructions review");
+                AiPreferences.Review check=customChecks.remove(message.getString("id"));
+                if(check==null)throw new IllegalStateException("Unexpected custom instructions review");
                 if(!message.getBoolean("ok")) {
                     String error=message.getString("error");
-                    if(ai.failed(text,error))log.accept(string(R.string.custom_check_failed,error));
+                    if(ai.failed(check,error))log.accept(string(R.string.custom_check_failed,error));
                 }
                 else {
                     boolean accepted=message.getBoolean("accepted");String reason=message.getString("reason");
-                    if(ai.verdict(text,accepted,reason))
+                    if(ai.verdict(check,accepted,reason))
                         log.accept(accepted?string(R.string.custom_ready):string(R.string.custom_not_accepted,reason));
                 }
                 changed.run();break;
@@ -530,8 +530,9 @@ final class Gateway implements PhoneAudio.Sender {
             JSONObject policy=new JSONObject().put("require_headset",commandsRequireHeadset)
                 .put("require_confirmation",commandPreferences.getBoolean("require_confirmation",true)).put("authorization_seconds",authorizationSeconds);
             // The language and custom instructions saved on this phone; the server checks the instructions first.
-            String custom=ai.custom();
-            if(!custom.isEmpty())customChecks.put("start",custom);
+            ai.context(url,brain);
+            AiPreferences.Review check=ai.review();String custom=check.text();
+            if(!custom.isEmpty()){customChecks.put("start",check);ai.checking(check);}
             json(new JSONObject().put("type","start").put("vision",vision?"on-demand":"off").put("brain",brain)
                 .put("pocket_coaching",coaching).put("command_policy",policy)
                 .put("ai_language",ai.language()).put("custom_instructions",custom));
@@ -543,10 +544,12 @@ final class Gateway implements PhoneAudio.Sender {
      *  wait for the next connection or the start of a conversation. */
     synchronized void checkCustomInstructions() {
         try {
-            String text=ai.custom();Brain brain=Brains.chosen(brains,Brains.picked(context));
-            if(!ready||text.isEmpty()||brain==null)return;
+            Brain brain=Brains.chosen(brains,Brains.picked(context));
+            ai.context(url,brain==null?Brains.picked(context):brain.id);
+            if(!ready||brain==null||!ai.needsCheck())return;
+            AiPreferences.Review check=ai.review();String text=check.text();
             String id="custom-"+(++customCheck);
-            customChecks.put(id,text);ai.checking(text);
+            customChecks.put(id,check);ai.checking(check);
             json(new JSONObject().put("type","review_custom_instructions").put("id",id).put("text",text).put("brain",brain.id));
             changed.run();
         }
@@ -612,7 +615,7 @@ final class Gateway implements PhoneAudio.Sender {
     void close(String reason) {
         if(!closing.compareAndSet(false,true))return;ready=false;preview=null;
         // Checks this connection asked for stay unanswered: their text is unchecked again for the next connection.
-        for(String text:customChecks.values())ai.stopChecking(text);
+        for(AiPreferences.Review check:customChecks.values())ai.stopChecking(check);
         protocolReady.completeExceptionally(new IllegalStateException(string(R.string.protocol_incompatible)));
         releaseAudio();
         phoneVision.close();phonePictures.shutdownNow();

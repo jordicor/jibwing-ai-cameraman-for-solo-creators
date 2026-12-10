@@ -28,8 +28,8 @@ jibwing --version
 
 Jibwing v0.2.1 installs Opticnerve v0.3.0 and its pinned ai-json-cleanroom revision from GitHub.
 Other Python dependencies come from the normal package index. Install the APK attached to the same Jibwing release.
-The APK, the server and the pairing file must share one protocol version (`protocol.json`);
-a mismatch is rejected clearly.
+The APK and server must share one protocol version (`protocol.json`); a mismatch is rejected clearly.
+Pairing files contain credentials and remain valid across protocol updates while the URL and token are unchanged.
 
 To run the server from source, clone this repository
 and run `uv sync` followed by `uv run jibwing --version`.
@@ -92,8 +92,8 @@ For a smaller model, run `jibwing setup --hearing` and choose **Change device or
 
 Transfer the pairing file privately to the phone, then import it under **AI server**
 (tap **AI server** on the main screen, or open **Settings** with the gear).
-Delete shared copies after import. A stale pairing file must be exported again; there
-is no automatic downgrade to an older protocol.
+Delete shared copies after import. Export a new file only if the server URL or token changes.
+For a protocol mismatch, install matching APK and server releases; there is no automatic downgrade.
 
 ## Pocket visual coaching with Gemini 4 Live (optional)
 
@@ -229,7 +229,7 @@ generated from Opticnerve's canonical contract.
 
 Output: `android/app/build/outputs/apk/debug/app-debug.apk`. This is a debug build;
 the signed APK comes with each GitHub release. The application ID is `com.acerting.jibwing`.
-Import the matching pairing file and choose your audio devices in Jibwing.
+Import your server's pairing file and choose your audio devices in Jibwing.
 
 The [app guide](app.md) walks through its screens, setup and audio routing. See
 [the companion reference](companion.md) for camera limits, the AI's tools, consent,

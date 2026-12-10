@@ -1,3 +1,4 @@
+import datetime
 import unittest
 from pathlib import Path
 
@@ -25,6 +26,13 @@ class ShippedGuideTests(unittest.TestCase):
         self.assertEqual(profile.help, JIBWING / "help")
         library = HelpLibrary.load(profile.help, profile.app_languages)  # Fails on any malformed article or unknown related id.
         self.assertIn("overview", library.articles)
+        # Review dates are editorial metadata: validate them here, without making them a server prerequisite.
+        for path in sorted(profile.help.glob("*.md")):
+            with self.subTest(article=path.name):
+                header = path.read_text(encoding="utf-8").split("---", 2)[1]
+                dates = [line.partition(":")[2].strip() for line in header.splitlines() if line.startswith("last_reviewed:")]
+                self.assertEqual(len(dates), 1)
+                datetime.date.fromisoformat(dates[0])
 
     def test_common_questions_find_their_article_first(self):
         library = HelpLibrary.load(JIBWING / "help", ProductProfile.load(PROFILE).app_languages)
