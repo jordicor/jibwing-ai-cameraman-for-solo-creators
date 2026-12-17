@@ -44,7 +44,7 @@ Ruf die KI beim Namen, unterbrich sie mitten im Satz und frag nach, wie du es be
 
 ### Die Pocket 3 steuern
 
-Schwenken, Neigen, Zoomen und Stoppen. Über WLAN startet und stoppt sie die Aufnahme der Pocket auf deren eigene microSD-Karte, prüft, ob die Kamera wirklich aufnimmt, und bestätigt später, dass der Take gespeichert wurde. Sie liest Einstellungen wie Belichtung und Weißabgleich aus, ändert sie und liest sie erneut aus, um die Änderung zu bestätigen. Wenn der Bildausschnitt besser sein könnte, bewegt sie entweder selbst die Kamera oder bittet dich, dich zu bewegen, denn sie weiß, dass die Pocket schwenken, neigen und zoomen, aber nicht das Stativ versetzen kann. Ist die Pocket per USB als Webcam verbunden, stehen dir Vorschau, Schwenken, Neigen und manuelle Bildgestaltung zur Verfügung.
+Schwenken, Neigen, Zoomen und Stoppen. Über WLAN startet und stoppt sie die Aufnahme der Pocket auf deren eigene microSD-Karte, prüft, ob die Kamera wirklich aufnimmt, und bestätigt später, dass der Take gespeichert wurde. Solange die Pocket aufnimmt, hält sich der Assistent zurück, damit deine Moderation aus dem Gespräch bleibt, und meldet sich erst wieder, wenn du kurz pausierst und ihn beim Namen rufst. Sie liest Einstellungen wie Belichtung und Weißabgleich aus, ändert sie und liest sie erneut aus, um die Änderung zu bestätigen. Wenn der Bildausschnitt besser sein könnte, bewegt sie entweder selbst die Kamera oder bittet dich, dich zu bewegen, denn sie weiß, dass die Pocket schwenken, neigen und zoomen, aber nicht das Stativ versetzen kann. Ist die Pocket per USB als Webcam verbunden, stehen dir Vorschau, Schwenken, Neigen und manuelle Bildgestaltung zur Verfügung.
 
 ### Der Person folgen, die darum bittet
 
@@ -58,7 +58,7 @@ Bei feststehendem Stativ kann die Pocket etwa 240 Grad in sechs Ansichten abschw
 
 Mikrofon und Sprachausgabe der KI wählst du getrennt. Nutze deine Kopfhörer für beides, und niemand sonst hört sie. Du gibst deinen Freunden bei einem Treffen Regieanweisungen? Leg ihre Stimme auf den Lautsprecher des Smartphones, damit sie allen sagt, wo sie stehen sollen, während du über deine Kopfhörer weiter mit ihr sprichst. Du kannst sie auch bitten, während des Gesprächs umzuschalten.
 
-Neben der Pocket kann sie durch die Front- oder Rückkamera des Smartphones schauen, wenn du es erlaubst. Zeig ihr die Umgebung mit dem Smartphone, während die Pocket die Einstellung hält. Mit Gemini Live kannst du außerdem das Bild-Coaching einschalten: Die KI bekommt bis zu ein Pocket-Bild pro Sekunde und meldet sich von selbst, wenn sie etwas sieht, das sich zu korrigieren lohnt.
+Neben der Pocket kann sie durch die Front- oder Rückkamera des Smartphones schauen, wenn du es erlaubst. Zeig ihr die Umgebung mit dem Smartphone, während die Pocket die Einstellung hält. Mit Gemini Live kannst du schnelle Wechsel, über 70 Sprachen mit optionalem Reasoning oder kontinuierliches Duplex-Gespräch wählen und das Bild-Coaching einschalten: Die KI bekommt bis zu ein Pocket-Bild pro Sekunde (im Duplex-Modus sogar während sie spricht) und meldet sich von selbst, wenn sie etwas sieht, das sich zu korrigieren lohnt.
 
 ## So funktioniert es
 

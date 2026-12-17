@@ -3,20 +3,21 @@ id: recording
 title: Recording on the Pocket's microSD card
 keywords: record, recording, start recording, stop recording, rec, film, take, microsd, card, sd, storage, saving, file, video, audio of recording
 related: connect_pocket, pocket_view, camera_settings, sound_check
-last_reviewed: 2026-12-05
+last_reviewed: 2026-12-17
 ---
 
 ## Short answer
 
 Over Wi-Fi, say "start recording" and "stop recording", or use the Record button under the Pocket's view.
-The AI starts and stops the Pocket's own microSD recording and only says it worked after the camera reports
-the new state. The view shows the recording state, card time left and battery.
+Check the recording state in the Pocket view, alongside card time left and battery.
+Gemini Live Duplex 1 may skip a requested camera action even when it answers you.
 
 During REC, pause briefly and say the name first for each voice request, such as "Mochi, stop recording."
 Between requests the server listens locally, without a paid voice connection or unsolicited visual
 coaching. Your narration stays out of the voice conversation. Stopping REC resumes an ongoing
 conversation with its previous context.
-Pause after your request. Each recording request can include up to 30 seconds of speech.
+Leave at least 0.6 seconds of quiet before resuming narration. If asked for a confirmation,
+pause and say the name again before the code. Each request can include up to 30 seconds of speech.
 
 ## Notes
 

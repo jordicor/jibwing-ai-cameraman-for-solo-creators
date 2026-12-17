@@ -3,13 +3,14 @@ id: conversation
 title: Talking to the AI: start, interrupt, end and time limits
 keywords: conversation, talk, start conversation, end conversation, name, wake word, call, listen, interrupt, goodbye, idle, time limit, minutes, budget, daily, cost, paid, voice ended, silence
 related: voice_brains, audio_routes, share_camera_views, troubleshooting
-last_reviewed: 2026-12-05
+last_reviewed: 2026-12-17
 ---
 
 ## Short answer
 
 After Connect Pocket, tap Start conversation and say the AI's name. Then talk naturally across turns
-without repeating the name. Interrupt it any time by talking or saying its name. Say goodbye to finish:
+without repeating the name. Speak up to interrupt. Gemini Live Duplex 1 listens while speaking
+and decides when to yield. Say goodbye to finish:
 it goes back to waiting for its name. Tap End conversation to stop listening altogether until you tap
 Start conversation again. Waiting for the name costs nothing: the paid voice starts only when the name
 is heard.
@@ -31,8 +32,8 @@ sends mono audio to the owner's server. The selected AI voice and the recording 
   not sent to the cloud provider.
 - Once open, it answers what is meant for it and stays quiet when people talk to each other, take a call
   or ask someone nearby for help. If unsure, it asks briefly whether you mean it.
-- It does not ask whether you are still there and does not talk on its own, except with Pocket visual
-  coaching on.
+- It is asked to avoid unsolicited comments unless Pocket visual coaching is on. Duplex may resume
+  speaking after a pause while it works on your request.
 - Open-ended chat is welcome: discuss a script, plan a scene, think aloud, tell stories.
 
 ## Time limits
@@ -48,4 +49,5 @@ sends mono audio to the owner's server. The selected AI voice and the recording 
 
 A provider error, a phone call, another app taking the audio, a disconnected headset or a time limit ends
 only the voice. The phone shows why, the camera stays connected and a recording keeps running; Start
-conversation opens a new voice. Nothing reconnects automatically.
+conversation opens a new voice. A provider-requested connection change can continue the same
+conversation. A failed connection is never retried automatically.

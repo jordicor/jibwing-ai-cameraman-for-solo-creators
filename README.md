@@ -44,7 +44,7 @@ Call it by name, interrupt it mid-sentence and follow up as you would with a per
 
 ### It runs the Pocket 3
 
-Pan, tilt, zoom and stop. Over Wi-Fi it starts and stops the Pocket's own recording to the microSD card, checks that the camera really is recording, and later confirms the take was saved. It reads and changes settings such as exposure and white balance, then reads them back to confirm the change. If the framing could be better, it either moves the camera itself or asks you to move, because it knows the Pocket can turn, tilt and zoom but can't move the tripod. With the Pocket connected by USB as a webcam you get the preview, pan, tilt and manual framing.
+Pan, tilt, zoom and stop. Over Wi-Fi it starts and stops the Pocket's own recording to the microSD card, checks that the camera really is recording, and later confirms the take was saved. While the Pocket is recording, the assistant steps back so your narration stays out of the conversation, and wakes only when you pause and call its name. It reads and changes settings such as exposure and white balance, then reads them back to confirm the change. If the framing could be better, it either moves the camera itself or asks you to move, because it knows the Pocket can turn, tilt and zoom but can't move the tripod. With the Pocket connected by USB as a webcam you get the preview, pan, tilt and manual framing.
 
 ### It follows the person who asked
 
@@ -58,7 +58,7 @@ With the tripod still, the Pocket can sweep about 240 degrees in six views, retu
 
 The microphone and the AI's voice output are separate choices. Use your earbuds for both and nobody else hears it. Directing friends at a meetup? Put its voice on the phone speaker so it can tell everyone where to stand, while you keep talking to it through your earbuds. You can also ask it to switch during the conversation.
 
-Besides the Pocket, it can look through the phone's front or rear camera when you allow it. Show it the surroundings with your phone while the Pocket holds the shot. With Gemini Live you can also turn on visual coaching: the AI receives up to one Pocket frame per second and speaks up on its own when it sees something worth fixing.
+Besides the Pocket, it can look through the phone's front or rear camera when you allow it. Show it the surroundings with your phone while the Pocket holds the shot. With Gemini Live you can choose fast turns, 70+ languages with optional reasoning, or continuous duplex conversation, and turn on visual coaching: the AI receives up to one Pocket frame per second (even while speaking in duplex mode) and speaks up on its own when it sees something worth fixing.
 
 ## How it works
 

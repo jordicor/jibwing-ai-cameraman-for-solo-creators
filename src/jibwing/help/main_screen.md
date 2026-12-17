@@ -3,7 +3,7 @@ id: main_screen
 title: The main screen and Settings
 keywords: main screen, settings, gear, menu, options, interface, simple, advanced, keep screen on, screen lock, dim, layout, landscape, where is, find setting
 related: pocket_view, connect_pocket, audio_routes, ai_language_and_instructions, voice_command_security, phone_cameras
-last_reviewed: 2026-12-03
+last_reviewed: 2026-12-17
 ---
 
 ## Short answer
@@ -25,7 +25,7 @@ then the conversation card. Everything else is in Settings, the gear.
   confirming, allow commands for.
 - Settings, Phone cameras: Allow AI to use phone cameras.
 - Settings, App: Interface (Simple or Advanced) and Keep screen on.
-- On the voice card: Voice brain, Share camera views, Pocket visual coaching (Gemini 4 Live only),
+- On the voice card: Voice brain, Share camera views, Pocket visual coaching (compatible Gemini Live models),
   Start conversation, End conversation.
 
 ## Notes

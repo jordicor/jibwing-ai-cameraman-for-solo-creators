@@ -44,7 +44,7 @@ Llámalo por su nombre, interrúmpelo a media frase y sigue preguntando como har
 
 ### Maneja la Pocket 3
 
-Giro horizontal y vertical, zoom y parada. Por wifi inicia y detiene la grabación de la propia Pocket en la microSD, comprueba que de verdad está grabando y después confirma que la toma se ha guardado. Lee y cambia ajustes como la exposición y el balance de blancos, y los vuelve a leer para confirmar el cambio. Si el encuadre puede mejorar, o bien mueve la cámara por su cuenta o bien te pide que te muevas tú, porque sabe que la Pocket puede girar, inclinarse y hacer zoom, pero no mover el trípode. Con la Pocket conectada por USB como webcam tienes la vista previa, el giro horizontal y vertical y el encuadre manual.
+Giro horizontal y vertical, zoom y parada. Por wifi inicia y detiene la grabación de la propia Pocket en la microSD, comprueba que de verdad está grabando y después confirma que la toma se ha guardado. Mientras la Pocket graba, el asistente se aparta para que tu narración quede fuera de la conversación, y solo vuelve a responder si haces una pausa y lo llamas por su nombre. Lee y cambia ajustes como la exposición y el balance de blancos, y los vuelve a leer para confirmar el cambio. Si el encuadre puede mejorar, o bien mueve la cámara por su cuenta o bien te pide que te muevas tú, porque sabe que la Pocket puede girar, inclinarse y hacer zoom, pero no mover el trípode. Con la Pocket conectada por USB como webcam tienes la vista previa, el giro horizontal y vertical y el encuadre manual.
 
 ### Sigue a quien se lo pide
 
@@ -58,7 +58,7 @@ Con el trípode quieto, la Pocket puede recorrer unos 240 grados en seis vistas,
 
 El micrófono y la salida de voz de la IA se eligen por separado. Usa los auriculares para las dos cosas y nadie más la oirá. ¿Diriges a tus amigos en una quedada? Pon su voz en el altavoz del móvil para que les diga a todos dónde colocarse, mientras tú le sigues hablando por los auriculares. También puedes pedirle que cambie durante la conversación.
 
-Además de la Pocket, puede mirar por la cámara delantera o trasera del móvil si se lo permites. Enséñale el entorno con el móvil mientras la Pocket mantiene el plano. Con Gemini Live también puedes activar el asesoramiento visual: la IA recibe hasta una imagen de la Pocket por segundo y habla por su cuenta cuando ve algo que merece la pena corregir.
+Además de la Pocket, puede mirar por la cámara delantera o trasera del móvil si se lo permites. Enséñale el entorno con el móvil mientras la Pocket mantiene el plano. Con Gemini Live puedes elegir turnos rápidos, más de 70 idiomas con razonamiento opcional o conversación continua dúplex, y activar el asesoramiento visual: la IA recibe hasta una imagen de la Pocket por segundo (incluso mientras habla en modo dúplex) y habla por su cuenta cuando ve algo que merece la pena corregir.
 
 ## Cómo funciona
 

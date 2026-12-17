@@ -95,20 +95,27 @@ Transfer the pairing file privately to the phone, then import it under **AI serv
 Delete shared copies after import. Export a new file only if the server URL or token changes.
 For a protocol mismatch, install matching APK and server releases; there is no automatic downgrade.
 
-## Pocket visual coaching with Gemini 4 Live (optional)
+## Gemini Live and Pocket visual coaching (optional)
 
 Set `GEMINI_API_KEY` using `jibwing secrets set GEMINI_API_KEY` on your server.
 For a Gemini-only server, set `OPTICNERVE_REALTIME_PROVIDER=gemini` and leave
-`OPTICNERVE_REALTIME_MODEL` empty or set it to `gemini-4-live`.
-Keep `OPTICNERVE_REALTIME_THINKING` empty or `minimal`. Connect the matching Android
-app, select **Gemini Live / gemini-4-live**, enable **Share camera views**, then
+`OPTICNERVE_REALTIME_MODEL` empty for fast `gemini-4-live` turns. Leave
+`OPTICNERVE_REALTIME_THINKING` empty to use each model's default.
+Connect the Android app and open **Voice brain**. Choose **Gemini Live** and
+a model. Try **Gemini Live 1** for turns in over 70 languages or
+**Gemini Live Duplex 1** for continuous conversation optimized for English.
+Duplex may skip a camera action. Check the camera state on the phone before
+relying on a spoken answer, especially when starting or stopping a take.
+
+To receive framing advice, enable **Share camera views**, then
 enable **Pocket visual coaching** before starting the conversation and calling its
 name. This option uses Gemini for both speech and vision; it does not need an
 ElevenLabs account. The ElevenLabs tutorial above remains available.
 
 The AI receives up to one Pocket image per second and can offer framing advice
-without another question. It pauses for phone views, pending confirmations and
-requested glances, and when image sharing is off. Existing headset and spoken-code
+without another question. Coaching pauses for phone views, pending confirmations,
+requested glances, recording and disabled image sharing. During recording, pause
+and say the name first for each request, including a confirmation. Existing headset and spoken-code
 settings still apply to commands. The existing session and daily time limits remain
 active; quiet coaching can use the full limit. End conversation stops sharing.
 Usage is charged to your Google account.

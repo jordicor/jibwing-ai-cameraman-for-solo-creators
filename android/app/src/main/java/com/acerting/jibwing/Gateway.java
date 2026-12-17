@@ -521,7 +521,7 @@ final class Gateway implements PhoneAudio.Sender {
             if(!ready||talking)throw new IllegalStateException("Connect the camera before starting a conversation");
             Brain selected=brains.stream().filter(offered->offered.id.equals(brain)).findFirst()
                 .orElseThrow(()->new IllegalArgumentException("Choose a voice brain the server offers"));
-            if(coaching&&(!vision||!selected.proactiveVideo))throw new IllegalArgumentException("Pocket visual coaching needs image sharing and Gemini 4 Live");
+            if(coaching&&(!vision||!selected.proactiveVideo))throw new IllegalArgumentException("Pocket visual coaching needs image sharing and a compatible model");
             audio.request();talking=voiceUsed=true;voicePhase="preparing";brainId=brain;this.vision=vision;
             pocketCoaching=coaching;reportedRecording=null;
             android.content.SharedPreferences commandPreferences=context.getSharedPreferences("voice_commands",Context.MODE_PRIVATE);
