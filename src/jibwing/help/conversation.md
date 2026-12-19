@@ -3,14 +3,14 @@ id: conversation
 title: Talking to the AI: start, interrupt, end and time limits
 keywords: conversation, talk, start conversation, end conversation, name, wake word, call, listen, interrupt, goodbye, idle, time limit, minutes, budget, daily, cost, paid, voice ended, silence
 related: voice_brains, audio_routes, share_camera_views, troubleshooting
-last_reviewed: 2026-12-17
+last_reviewed: 2026-12-18
 ---
 
 ## Short answer
 
 After Connect Pocket, tap Start conversation and say the AI's name. Then talk naturally across turns
-without repeating the name. Speak up to interrupt. Gemini Live Duplex 1 listens while speaking
-and decides when to yield. Say goodbye to finish:
+without repeating the name. Speak up to interrupt. Full-duplex models (Gemini Live Duplex 1 and GPT-Live)
+listen while speaking and decide when to yield. Say goodbye to finish:
 it goes back to waiting for its name. Tap End conversation to stop listening altogether until you tap
 Start conversation again. Waiting for the name costs nothing: the paid voice starts only when the name
 is heard.

@@ -3,7 +3,7 @@ id: overview
 title: What Jibwing and its AI can do
 keywords: help, what can you do, features, abilities, capabilities, ideas, examples, tips, guide, start, new, everything
 related: connect_pocket, conversation, framing_and_moves, recording, sound_check
-last_reviewed: 2026-12-17
+last_reviewed: 2026-12-18
 ---
 
 ## Short answer
@@ -33,7 +33,8 @@ listens. There is no command list: ask in your own words.
 - Voice and audio: switch between the phone speaker and earbuds, say one phrase on another speaker,
   change its own volume (audio_routes).
 - Memory: keep facts about the filming place or the plan when asked (memory).
-- Compatible Gemini Live models can offer framing tips without being asked (visual_coaching).
+- Compatible Gemini Live models and OpenAI GPT-Live 1.2 (when WebRTC is enabled on the server) can offer
+  framing tips without being asked (visual_coaching).
 - Language and personality: answers in the language you speak or in one you choose, and follows your custom
   instructions for its character, tone and advice (ai_language_and_instructions).
 

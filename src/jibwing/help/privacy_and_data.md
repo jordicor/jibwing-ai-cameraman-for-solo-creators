@@ -3,7 +3,7 @@ id: privacy_and_data
 title: Privacy and data use
 keywords: privacy, data, private, what is sent, cloud, upload, saved, stored, face, recording, listen, eavesdrop, mobile data, data usage, megabytes, battery, consent, who can hear
 related: share_camera_views, person_following, memory, ai_server
-last_reviewed: 2026-12-03
+last_reviewed: 2026-12-18
 ---
 
 ## Short answer
@@ -17,7 +17,8 @@ provider the owner chose, under the owner's account.
 - Waiting for the name: the phone streams microphone audio to the owner's server, which recognizes the
   name locally; that audio is not sent to the AI provider.
 - During a conversation: microphone audio goes to the chosen provider. Pictures go only with Share camera
-  views on: single stills on request, or up to one per second with Pocket visual coaching.
+  views on: one opening still when the conversation starts, single stills on request, or up to one frame per
+  second with Pocket visual coaching (periodic stills on Gemini Live, or live WebRTC video on GPT-Live 1.2).
 - The Pocket's live preview stays on the phone; phone camera photos are not saved.
 - A followed person's face reference stays in the server's memory for that conversation only.
 - Sound checks keep measurements, not audio. The scene map lasts at most 15 minutes in server memory.
